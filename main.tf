@@ -10,7 +10,7 @@ terraform {
     bucket         = "dina-terraform-state-2026"
     key            = "terraform.tfstate"
     region         = "us-east-1"
-    dynamodb_table = "terraform-eks-state-locks"
+    use_lockfile   = true 
   }
 }
 
