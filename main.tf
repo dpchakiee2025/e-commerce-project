@@ -34,10 +34,15 @@ module "eks" {
   source = "./modules/eks"
 
   cluster_name    = var.cluster_name
+   vpc_cidr       = var.vpc_cidr
   cluster_version = var.cluster_version
-
   vpc_id     = module.vpc.vpc_id
   subnet_ids = module.vpc.private_subnet_ids
 
   node_groups = var.node_groups
 }
+
+  subnet_ids      = module.vpc.private_subnet_ids
+  node_groups     = var.node_groups
+}
+
